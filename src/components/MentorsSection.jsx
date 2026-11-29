@@ -40,7 +40,7 @@ const MENTORS = [
     src: "/photos/advisors/Supreetha M.jpg",
     name: "Ms. Supreetha M",
     linkedin: "https://www.linkedin.com/in/supreetha-manjanna-65308415/",
-    gmail: "supreetha.manjann@sjce.ac.in",
+    gmail: "supreetha.manjanna@sjce.ac.in",
     accent: "#EC4899",
   },
   {
@@ -128,7 +128,7 @@ export default function MentorsSection() {
             <article
               key={mentor.id}
               className="mnt-card"
-              style={{ "--mnt-accent": "#2563EB" }}
+              style={{ "--mnt-accent": "#1D4ED8" }}
             >
               {/* Neo-brutalist offset shadow via ::before in CSS */}
               <div className="mnt-flip-inner">

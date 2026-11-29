@@ -129,26 +129,26 @@ function Navbar({ isDark, toggleTheme, onOpenRecruitment }) {
   }, []);
 
   useEffect(() => {
-    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+    const tl = gsap.timeline({ defaults: { ease: "power3.out", clearProps: "opacity,transform" } });
     tl.fromTo(
       logoRef.current,
-      { x: -40, opacity: 0 },
-      { x: 0, opacity: 1, duration: 0.7 },
+      { x: -24, opacity: 0 },
+      { x: 0, opacity: 1, duration: 0.35 },
     );
     if (window.innerWidth >= 768 && linksRef.current) {
       tl.fromTo(
         linksRef.current.children,
-        { y: -20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.4, stagger: 0.06 },
-        "-=0.3",
+        { y: -12, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.25, stagger: 0.03 },
+        "-=0.2",
       );
     }
     if (joinRef.current) {
       tl.fromTo(
         joinRef.current,
-        { scale: 0.85, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 0.4 },
-        "-=0.2",
+        { scale: 0.92, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.25 },
+        "-=0.18",
       );
     }
   }, []);
@@ -220,7 +220,7 @@ function Navbar({ isDark, toggleTheme, onOpenRecruitment }) {
                 navigate("/join_us");
               }}
               className="nb-btn nb-btn-accent"
-              aria-label="Join IEEE-SJCE (Membership Drive 2027)"
+              aria-label="Join IEEE-SJCE (Membership Drive 2026–27)"
             >
               JOIN US <ArrowRight size={14} />
             </a>
@@ -272,7 +272,7 @@ function Navbar({ isDark, toggleTheme, onOpenRecruitment }) {
           }}
           className="nb-btn nb-btn-accent"
           style={{ marginTop: "8px" }}
-          aria-label="Join IEEE-SJCE (Membership Drive 2027)"
+          aria-label="Join IEEE-SJCE (Membership Drive 2026–27)"
         >
           JOIN US <ArrowRight size={14} />
         </a>

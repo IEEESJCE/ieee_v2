@@ -121,19 +121,63 @@
   }
 }
 
-/* The flip book must never create an inner scroll area */
+/* The flip book must never create an inner scroll area and stays centered */
 .magazine-scope .stf__parent,
 .magazine-scope .stf__wrapper,
 .magazine-scope .mag-flipbook {
   width: 100%;
   max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
   overflow: hidden;
 }
-
 
 .magazine-scope .stf__item,
 .magazine-scope .stf__item > div {
   overflow: hidden;
+}
+
+/* Shared responsive shell width so book and bottom control bar always align */
+.mag-shell-width {
+  width: 100%;
+  max-width: min(370px, calc((100svh - 235px) * 0.714));
+}
+
+@media (min-width: 768px) {
+  .mag-shell-width {
+    max-width: min(880px, calc((100svh - 285px) * 1.4285));
+  }
+}
+
+/* ─────────────────────────────────────────────
+   Contents page – proportional scaling & layout
+   Container-type: size on the wrapper lets cqh
+   scale text proportionally with actual page height.
+   ───────────────────────────────────────────── */
+
+/* Entry title text – uniform readable size: ~8px on mobile up to ~10.5px on desktop */
+.contents-title {
+  font-size: clamp(8px, 2.3cqh, 10.5px);
+  line-height: 1.2;
+}
+
+/* Entry index / page numbers */
+.contents-num {
+  font-size: clamp(6.5px, 1.8cqh, 9px);
+  width: clamp(12px, 2.8cqh, 16px);
+}
+
+/* Footer labels (continued, tap any entry, etc.) */
+.contents-footer {
+  font-size: clamp(5.5px, 1.5cqh, 7.5px);
+}
+
+/* Dynamic vertical sizing: flex-auto absorbs available height without gaps */
+.contents-entry {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-top: clamp(1px, 0.35cqh, 3px);
+  padding-bottom: clamp(1px, 0.35cqh, 3px);
 }
 
 @media (prefers-reduced-motion: reduce) {

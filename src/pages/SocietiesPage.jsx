@@ -111,7 +111,7 @@ const SOCIETIES = [
       "https://lottie.host/?file=2f28a704-d29d-4531-975b-c3e7e6d9bf20/WVBLEk0GNv.json",
     tagline: "Empowering women in STEM globally.",
     about:
-      "IEEE Women in Engineering (WIE) is a global network of IEEE members and volunteers dedicated to promoting women engineers and scientists and inspiring girls around the world to follow their academic interests in a career in engineering and science. It is the world’s largest technical professional organization dedicated to advancing technology for the benefit of humanity. Its goal is to facilitate the recruitment and retention of women in technical disciplines globally. IEEE WIE aims to build an active community of women and men who combine their diverse talents to drive meaningful change.",
+      "IEEE Women in Engineering (WIE) is a global network of IEEE members and volunteers dedicated to promoting women engineers and scientists and inspiring girls around the world to follow their academic interests in a career in engineering and science. It is the world's largest technical professional organization dedicated to advancing technology for the benefit of humanity. Its goal is to facilitate the recruitment and retention of women in technical disciplines globally. IEEE WIE aims to build an active community of women and men who combine their diverse talents to drive meaningful change.",
     events: [
       {
         title: "KALPANA CHAWLA MEMORIAL LECTURE",
@@ -123,7 +123,7 @@ const SOCIETIES = [
       },
       {
         title: "PRAYAS",
-        desc: "Signature philanthropic and STEM outreach initiative ('Platform for Rendering Aids to Young minds And Spreading smiles') bringing learning to underprivileged children across Mysuru through regular visits to schools and hostels. Sessions include hands-on science modules, physics and chemistry demonstrations, menstrual health awareness and civic awareness on the national flag.",
+        desc: "Signature philanthropic and STEM outreach initiative ('Platform for Rendering Aids to Young minds And Spreading smiles') bringing learning to underprivileged children across Mysuru through regular visits to schools and hostels. Sessions include hands-on science modules, physics and chemistry demonstrations, menstrual health awareness, and civic awareness on the national flag.",
       },
       {
         title: "AI EXPERT TALK AND IDEATHON",
@@ -139,7 +139,7 @@ const SOCIETIES = [
       },
       {
         title: "QUIZ QUAKE",
-        desc: "A four-round technical and aptitude quiz competition organized in collaboration with EDS and RAS, testing aptitude, logic, and engineering fundamentals for 1st and 2nd-year students.",
+        desc: "A four-round technical and aptitude quiz competition organized in collaboration with EDS and RAS, testing aptitude, logic, and engineering fundamentals for 1st- and 2nd-year students.",
       },
       {
         title: "WEB DEV BOOTCAMP",
@@ -157,11 +157,11 @@ const SOCIETIES = [
       "https://lottie.host/?file=2761ce9c-5f1d-49bd-9db8-b7b3bd572353/UrP5jahB6E.json",
     tagline: "Robotics, automation & intelligent systems.",
     about:
-      "IEEE-SJCE RAS aims to keep the students up to date on the latest automation technology. Robotics focuses on systems incorporating sensors and actuators that operate autonomously or semi-autonomously in cooperation with humans. Robotics research emphasises intelligence and adaptability to cope with unstructured environments. Automation research emphasises efficiency, quality, and reliability, focusing on systems that operate autonomously. The IEEE Robotics and Automation Society's objectives are scientific, literary, and educational in character. The Society works to advance both the theory and practice of robotics and automation engineering while upholding high professional standards among its members.",
+      "IEEE-SJCE RAS aims to keep the students up to date on the latest automation technology. Robotics focuses on systems incorporating sensors and actuators that operate autonomously or semi-autonomously in cooperation with humans. Robotics research emphasizes intelligence and adaptability to cope with unstructured environments. Automation research emphasizes efficiency, quality, and reliability, focusing on systems that operate autonomously. The IEEE Robotics and Automation Society's objectives are scientific, literary, and educational in character. The Society works to advance both the theory and practice of robotics and automation engineering while upholding high professional standards among its members.",
     events: [
       {
         title: "IoT WORKSHOP SERIES",
-        desc: "Flagship multi-day workshop series (covering editions like IoT 3.0 and IoT 4.0) giving participants practical exposure to smart connected devices, MicroPython, sensor interfacing, MQTT/cloud protocols, and NodeMCU/Raspberry Pi microcontrollers.",
+        desc: "Multi-day workshop series (covering editions like IoT 3.0 and IoT 4.0) giving participants practical exposure to smart connected devices, MicroPython, sensor interfacing, MQTT/cloud protocols, and NodeMCU/Raspberry Pi microcontrollers.",
       },
       {
         title: "TECHKSHETRA",
@@ -206,7 +206,7 @@ const SOCIETIES = [
     animation: "",
     tagline: "Signals, analysis & real-world models.",
     about:
-      "IEEE-SJCE SPS aims to keep students up to date with the latest developments in signal processing technology. Signal processing focuses on the generation, transformation, analysis, and interpretation of information carried by signals such as audio, speech, images, and other forms of data. Signal processing research emphasises the development of mathematical models, computational algorithms, and machine learning techniques to extract meaningful information from signals and apply them across diverse real-world applications. The IEEE Signal Processing Society's objectives are scientific, literary, and educational in character. Since modern AI and ML models are themselves built on signal processing principles, the Society also conducts events on machine learning algorithms and Edge AI, helping students carry these foundations from classroom theory into intelligent, real-world systems.",
+      "IEEE-SJCE SPS aims to keep students up to date with the latest developments in signal processing technology. Signal processing focuses on the generation, transformation, analysis, and interpretation of information carried by signals such as audio, speech, images, and other forms of data. Signal processing research emphasizes the development of mathematical models, computational algorithms, and machine learning techniques to extract meaningful information from signals and apply them across diverse real-world applications. The IEEE Signal Processing Society's objectives are scientific, literary, and educational in character. Since modern AI and ML models are themselves built on signal processing principles, the Society also conducts events on machine learning algorithms and Edge AI, helping students carry these foundations from classroom theory into intelligent, real-world systems.",
     events: [
       {
         title: "SPS WING INAUGURATION & AUDIO DSP TECH TALK",
@@ -247,7 +247,7 @@ const SOCIETIES = [
     animation: "",
     tagline: "AEROSPACE, RADAR & AVIONICS SYSTEMS.",
     about:
-      "IEEE-SJCE AESS aims to keep students up to date with the latest developments in aerospace and electronic systems technology. Aerospace and electronic systems encompass the design, development, and integration of complex systems operating across air, space, ocean, and ground environments. The field incorporates technologies such as radar, avionics, satellite systems, navigation, communication, and guidance and control, with research emphasising system integration, precision, reliability, and operational efficiency. The IEEE Aerospace and Electronic Systems Society's objectives are technical, scientific, literary, professional, and educational in character. The Society strives for the advancement of the theory and practice of aerospace and electronic systems engineering, along with allied arts and sciences, and for the promotion of technical knowledge and professional development among its members.",
+      "IEEE-SJCE AESS aims to keep students up to date with the latest developments in aerospace and electronic systems technology. Aerospace and electronic systems encompass the design, development, and integration of complex systems operating across air, space, ocean, and ground environments. The field incorporates technologies such as radar, avionics, satellite systems, navigation, communication, and guidance and control, with research emphasizing system integration, precision, reliability, and operational efficiency. The IEEE Aerospace and Electronic Systems Society's objectives are technical, scientific, literary, professional, and educational in character. The Society strives for the advancement of the theory and practice of aerospace and electronic systems engineering, along with allied arts and sciences, and for the promotion of technical knowledge and professional development among its members.",
     events: [
       {
         title: "AESS STUDENT CHAPTER INAUGURATION & TECHNICAL TALK ON SPACE TECHNOLOGY",

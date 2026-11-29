@@ -61,37 +61,38 @@ export default function HomePage() {
   }, [location.hash])
 
   useLayoutEffect(() => {
-    // 1. Initial hero animations
-    const heroEls = heroRef.current?.querySelectorAll('.gsap-hero')
-    if (heroEls?.length) {
-      gsap.fromTo(heroEls,
-        { y: 60, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.9, stagger: 0.15, ease: 'power3.out', delay: 0.5 }
-      )
-    }
-
-    const ctaEls = ctaRef.current?.querySelectorAll('.gsap-cta')
-    if (ctaEls?.length) {
-      if (window.innerWidth >= 768) {
-        gsap.fromTo(ctaEls,
-          { y: 40, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.7, stagger: 0.1, ease: 'power2.out', delay: 1.8 }
+    const heroCtx = gsap.context(() => {
+      // 1. Initial hero animations
+      const heroEls = heroRef.current?.querySelectorAll('.gsap-hero')
+      if (heroEls?.length) {
+        gsap.fromTo(heroEls,
+          { y: 32, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.55, stagger: 0.08, ease: 'power3.out', delay: 0.15, clearProps: 'transform,opacity' }
         )
-      } else {
-        gsap.set(ctaEls, { y: 0, opacity: 1 })
       }
-    }
 
-    if (floatingRef.current) {
-      gsap.fromTo(floatingRef.current.children,
-        { scale: 0, opacity: 0, rotation: -20 },
-        { scale: 1, opacity: 1, rotation: 0, duration: 0.6, stagger: 0.1, ease: 'back.out(1.7)', delay: 1.2 }
-      )
-    }
+      const ctaEls = ctaRef.current?.querySelectorAll('.gsap-cta')
+      if (ctaEls?.length) {
+        if (window.innerWidth >= 768) {
+          gsap.fromTo(ctaEls,
+            { y: 24, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.45, stagger: 0.06, ease: 'power2.out', delay: 0.45, clearProps: 'transform,opacity' }
+          )
+        } else {
+          gsap.set(ctaEls, { y: 0, opacity: 1 })
+        }
+      }
 
-    // 2. PINNED PANEL SYSTEM — same pin + scale-shrink for EVERY section
-    let mm = gsap.matchMedia()
+      if (floatingRef.current) {
+        gsap.fromTo(floatingRef.current.children,
+          { scale: 0, opacity: 0, rotation: -20 },
+          { scale: 1, opacity: 1, rotation: 0, duration: 0.5, stagger: 0.06, ease: 'back.out(1.7)', delay: 0.35 }
+        )
+      }
+    }, containerRef)
 
+    // 2. PINNED PANEL SYSTEM — active slide-deck animation on both desktop & mobile
+    const mm = gsap.matchMedia(containerRef)
     mm.add({
       isDesktop: "(min-width: 768px)",
       isMobile: "(max-width: 767px)"
@@ -111,14 +112,14 @@ export default function HomePage() {
       ].filter(Boolean)
 
       allPanels.forEach((panel, i) => {
-        // Mentors scroll normally into the footer (no pin/shrink).
         if (i >= allPanels.length - 1) return
 
         const isLanding = panel.classList.contains('nb-section-landing')
+        const isEvents = panel.classList.contains('nb-events-wrapper')
         const innerPanel = isLanding ? panel.querySelector('.nb-section-inner') : panel.firstElementChild
         const fadeDistance = isDesktop ? 600 : 450
+        const navOffset = isEvents ? (document.querySelector('.nb-nav')?.offsetHeight ?? (isDesktop ? 71 : 58)) : 0
 
-        // Calculate if we need a fake scroll for landing page ONLY on desktop
         let fakeScrollRatio = 0
         if (isLanding && innerPanel && isDesktop) {
           const difference = innerPanel.offsetHeight - window.innerHeight
@@ -129,23 +130,22 @@ export default function HomePage() {
           panel.style.marginBottom = fakeScrollRatio ? (innerPanel.offsetHeight * fakeScrollRatio + 'px') : '0px'
         }
 
-        // Sections taller than the viewport (e.g. Hall of Fame on mobile) need
-        // their remaining content revealed before the panel fades away.
         const overflow = (!isLanding && innerPanel)
-          ? Math.max(0, panel.offsetHeight - window.innerHeight)
+          ? Math.max(0, panel.offsetHeight - (window.innerHeight - navOffset))
           : 0
 
-        // Section-to-section slide deck animation on BOTH laptop & mobile!
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: panel,
-            start: 'top top',
+            start: () => isEvents ? `top ${document.querySelector('.nb-nav')?.offsetHeight ?? (isDesktop ? 71 : 58)}px` : 'top top',
             end: () => fakeScrollRatio
               ? `+=${innerPanel.offsetHeight}`
-              : `+=${isDesktop ? overflow + fadeDistance : Math.max(panel.offsetHeight, overflow + fadeDistance)}`,
+              : `+=${overflow + fadeDistance}`,
             pin: true,
+            pinSpacer: panel.parentElement,
             pinSpacing: false,
             scrub: isDesktop ? true : 0.6,
+            invalidateOnRefresh: true,
           }
         })
 
@@ -181,115 +181,135 @@ export default function HomePage() {
       ScrollTrigger.refresh()
     })
 
+    const onMagazineToggle = () => ScrollTrigger.refresh()
+    window.addEventListener('ieee:magazine-toggle', onMagazineToggle)
+
     return () => {
+      window.removeEventListener('ieee:magazine-toggle', onMagazineToggle)
       mm.revert()
-      ScrollTrigger.getAll().forEach(t => t.kill())
+      heroCtx.revert()
     }
   }, [])
 
   return (
     <div ref={containerRef} className="nb-panels-container">
       {/* ════════ PANEL 1: Landing ════════ */}
-      <section className="nb-section nb-section-landing">
-        <div className="nb-section-inner">
-          <div className="nb-landing">
-            <div className="nb-bg">
-              {/* Circuit background image */}
-              <div className="nb-bg-image" />
+      <div className="nb-pin-host">
+        <section className="nb-section nb-section-landing">
+          <div className="nb-section-inner">
+            <div className="nb-landing">
+              <div className="nb-bg">
+                {/* Circuit background image */}
+                <div className="nb-bg-image" />
 
-              {/* Floating neo-brutal geometric shapes */}
-              <div ref={floatingRef} className="nb-floating-shapes">
-                {/* Left side shapes */}
-                <div className="nb-shape nb-shape-1" />
-                <div className="nb-shape nb-shape-2" />
-                <div className="nb-shape nb-shape-3" />
-                <div className="nb-shape nb-shape-4" />
+                {/* Floating neo-brutal geometric shapes */}
+                <div ref={floatingRef} className="nb-floating-shapes">
+                  {/* Left side shapes */}
+                  <div className="nb-shape nb-shape-1" />
+                  <div className="nb-shape nb-shape-2" />
+                  <div className="nb-shape nb-shape-3" />
+                  <div className="nb-shape nb-shape-4" />
 
-                {/* Right side shapes */}
-                <div className="nb-shape nb-shape-5" />
-                <div className="nb-shape nb-shape-6" />
-                <div className="nb-shape nb-shape-7" />
-              </div>
+                  {/* Right side shapes */}
+                  <div className="nb-shape nb-shape-5" />
+                  <div className="nb-shape nb-shape-6" />
+                  <div className="nb-shape nb-shape-7" />
+                </div>
 
-              <div className="nb-hero-wrapper">
-                <div ref={heroRef} className="nb-hero-content nb-hero-centered">
-                  <h1 className="gsap-hero nb-hero-title">IEEE-SJCE</h1>
-                  <h2 className="gsap-hero nb-hero-tagline-big">
-                    <span className="tagline-row">
-                      <span className="tagline-cyan">INNOVATE</span>
-                      <span className="tagline-dot"> · </span>
-                      <span className="tagline-cyan">INSPIRE</span>
-                      <span className="tagline-dot"> · </span>
-                      <span className="tagline-cyan">ENGINEER</span>
-                    </span>
-                  </h2>
-                  <p className="gsap-hero nb-hero-subtitle">Advancing Technology for Humanity</p>
-                  <p className="gsap-hero nb-hero-tagline">Building tomorrow's engineers, today.</p>
-                  <div className="gsap-hero nb-hero-buttons">
-                    <Link
-                      to="/join_us"
-                      className="nb-btn nb-btn-accent"
-                      aria-label="Join IEEE-SJCE (Membership Drive 2027)"
-                    >
-                      JOIN US <ArrowRight size={14} />
-                    </Link>
-                    <button className="nb-btn nb-btn-blue"
-                      onClick={() => document.getElementById('events-section')?.scrollIntoView({ behavior: 'smooth' })}>
-                      EXPLORE EVENTS
-                    </button>
+                <div className="nb-hero-wrapper">
+                  <div ref={heroRef} className="nb-hero-content nb-hero-centered">
+                    <h1 className="gsap-hero nb-hero-title">IEEE-SJCE</h1>
+                    <h2 className="gsap-hero nb-hero-tagline-big">
+                      <span className="tagline-row">
+                        <span className="tagline-cyan">INNOVATE</span>
+                        <span className="tagline-dot"> · </span>
+                        <span className="tagline-cyan">INSPIRE</span>
+                        <span className="tagline-dot"> · </span>
+                        <span className="tagline-cyan">ENGINEER</span>
+                      </span>
+                    </h2>
+                    <p className="gsap-hero nb-hero-subtitle">Advancing Technology for Humanity</p>
+                    <p className="gsap-hero nb-hero-tagline">Building tomorrow's engineers, today.</p>
+                    <div className="gsap-hero nb-hero-buttons">
+                      <Link
+                        to="/join_us"
+                        className="nb-btn nb-btn-accent"
+                        aria-label="Join IEEE-SJCE (Membership Drive 2026–27)"
+                      >
+                        JOIN US <ArrowRight size={14} />
+                      </Link>
+                      <button className="nb-btn nb-btn-blue"
+                        onClick={() => document.getElementById('events-section')?.scrollIntoView({ behavior: 'smooth' })}>
+                        EXPLORE EVENTS
+                      </button>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Bottom CTA Box matching screenshot */}
-              <div ref={ctaRef} className="nb-cta-bar">
-                <h3 className="gsap-cta">EXPLORE THE FUTURE OF TECHNOLOGY</h3>
-                <button className="gsap-cta nb-btn nb-btn-outline" onClick={() => navigate('/societies')}>
-                  LEARN MORE <ArrowRight size={14} />
-                </button>
-              </div>
+                {/* Bottom CTA Box matching screenshot */}
+                <div ref={ctaRef} className="nb-cta-bar">
+                  <h3 className="gsap-cta">EXPLORE THE FUTURE OF TECHNOLOGY</h3>
+                  <button className="gsap-cta nb-btn nb-btn-outline" onClick={() => navigate('/societies')}>
+                    LEARN MORE <ArrowRight size={14} />
+                  </button>
+                </div>
 
-              <MarqueeStrip />
+                <MarqueeStrip />
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       {/* ════════ PANEL 2: The IEEE Chronicle ════════ */}
       {/* The previous Events Timeline remains in components/EventsSection.jsx
           until the magazine experience has been fully verified. */}
-      <div className="nb-events-wrapper">
-        <MagazineSection />
+      <div className="nb-pin-host">
+        <div className="nb-events-wrapper">
+          <MagazineSection />
+        </div>
       </div>
 
       {/* ════════ PANEL 3: Milestone Events ════════ */}
-      <div className="nb-milestones-wrapper">
-        <MilestoneEventsSection />
+      <div className="nb-pin-host">
+        <div className="nb-milestones-wrapper">
+          <MilestoneEventsSection />
+        </div>
       </div>
 
       {/* ════════ PANEL 4: Achievements ════════ */}
-      <div className="nb-achievements-wrapper">
-        <AchievementsSection />
+      <div className="nb-pin-host">
+        <div className="nb-achievements-wrapper">
+          <AchievementsSection />
+        </div>
       </div>
 
       {/* ════════ PANEL 5: What We Stand For ════════ */}
-      <div className="nb-standfor-wrapper">
-        <StandForSection />
+      <div className="nb-pin-host">
+        <div className="nb-standfor-wrapper">
+          <StandForSection />
+        </div>
       </div>
 
       {/* ════════ PANEL 6: Bangalore Section ════════ */}
-      <div className="nb-bangalore-wrapper">
-        <BangaloreSection />
+      <div className="nb-pin-host">
+        <div className="nb-bangalore-wrapper">
+          <BangaloreSection />
+        </div>
       </div>
 
       {/* ════════ PANEL 7: Flagship Programs ════════ */}
-      <div className="nb-flagship-wrapper">
-        <FlagshipSection />
+      <div className="nb-pin-host">
+        <div className="nb-flagship-wrapper">
+          <FlagshipSection />
+        </div>
       </div>
 
       {/* ════════ PANEL 8: Prayas ════════ */}
-      <div className="nb-prayas-wrapper">
-        <PrayasSection />
+      <div className="nb-pin-host">
+        <div className="nb-prayas-wrapper">
+          <PrayasSection />
+        </div>
       </div>
 
       {/* ════════ PANEL 9: Mentors ════════ */}

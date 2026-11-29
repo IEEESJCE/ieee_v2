@@ -186,6 +186,12 @@
 .light .cnt-chip-icon {
   background: #F1F5F9 !important;
   border: 2px solid #0F172A !important;
+  color: color-mix(in srgb, var(--chip-accent) 60%, #0F172A) !important;
+}
+
+:root.light .cnt-chip-text span,
+.light .cnt-chip-text span {
+  color: color-mix(in srgb, var(--chip-accent) 60%, #0F172A) !important;
 }
 
 :root.light .cnt-chip-text strong,

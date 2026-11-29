@@ -530,7 +530,8 @@
 
 :root.light .ach-plaque-medal {
   background: color-mix(in srgb, var(--plaque-accent) 16%, #FFFFFF) !important;
-  border: 2px solid var(--plaque-accent) !important;
+  border: 2px solid color-mix(in srgb, var(--plaque-accent) 72%, #0F172A) !important;
+  color: color-mix(in srgb, var(--plaque-accent) 58%, #0F172A) !important;
 }
 
 :root.light .ach-plaque-rank {
@@ -541,7 +542,7 @@
 }
 
 :root.light .ach-plaque-year {
-  color: var(--plaque-accent) !important;
+  color: color-mix(in srgb, var(--plaque-accent) 58%, #0F172A) !important;
   font-weight: 900 !important;
 }
 

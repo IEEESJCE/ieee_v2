@@ -68,13 +68,13 @@ export const MAGAZINE_EVENTS = [
     venue: "SJCE, Mysuru",
     poster: "/photos/events/anap_circuits_2026.jpeg",
     description:
-      "The Electron Devices Society conducted Snap Circuits, giving freshers a hands-on experience with electronic components, circuit prototyping, and basic hardware debugging.",
+      "The Electron Devices Society conducted Snap Circuits, giving freshers a hands-on experience with electronic components, circuit prototyping, and bringing simple circuits to life.",
     recap:
       "Over two days, freshers moved from identifying components to assembling working circuits and learning how to trace a fault when a build refused to behave.",
     highlights: [
       "Hands-on electronic components",
       "Circuit prototyping",
-      "Hardware debugging basics",
+      "Simple circuits brought to life",
     ],
     photos: [
       "/photos/events/snap_circuits_2025_recap_1.jpg",
@@ -187,12 +187,12 @@ export const MAGAZINE_EVENTS = [
     venue: "SJCE, Mysuru",
     poster: "/photos/events/orientation_day_2026.jpg",
     description:
-      "The premier induction welcoming new engineering students to IEEE-SJCE. Freshers explored our societies, interacted with seniors and Execom members, and discovered the technical, leadership, and professional opportunities ahead.",
+      "The premier induction welcoming new engineering students to IEEE-SJCE. Freshers explored our societies, interacted with seniors and ExeCom members, and discovered the technical, leadership, and professional opportunities ahead.",
     recap:
-      "The first doorway into IEEE-SJCE: freshers met the societies, the Execom and the seniors who make the branch feel like a community.",
+      "The first doorway into IEEE-SJCE: freshers met the societies, the ExeCom, and the seniors who make the branch feel like a community.",
     highlights: [
       "Welcome to IEEE-SJCE",
-      "Meet the societies & Execom",
+      "Meet the societies & ExeCom",
       "Technical and leadership pathways",
     ],
     photos: [
@@ -219,7 +219,7 @@ export const MAGAZINE_EVENTS = [
     description:
       "An unforgettable evening dedicated to breaking away from routine, unwinding, and celebrating community spirit. Students immersed themselves in energetic team challenges, interactive games, lively music, and memorable moments filled with laughter and camaraderie.",
     recap:
-      "An evening of team challenges, games and music that gave the branch a chance to unwind and celebrate the community behind the circuits.",
+      "An evening of team challenges, games, and music that gave the branch a chance to unwind and celebrate the community behind the circuits.",
     highlights: [
       "Team challenges & games",
       "Music and celebration",
@@ -255,8 +255,10 @@ export const MAGAZINE_EVENTS = [
       "Guests from IEEE AESS & ISRO",
       "Radar & satellite technology talk",
     ],
-    photos: [],
-    recapPhotos: false,
+    photos: [
+      "/photos/events/aess_recap_2.jpg",
+      "/photos/events/aess_recap_1.jpg",
+    ],
     stats: [
       { label: "Wing", value: "AESS" },
       { label: "Format", value: "Inauguration" },
@@ -284,8 +286,7 @@ export const MAGAZINE_EVENTS = [
       "Clinical brain data analysis",
     ],
     photos: [
-      "/photos/gallery/gall8.jpg",
-      "/photos/gallery/gall11.jpg",
+      "/photos/events/the_wave_recap_1.jpg",
     ],
     stats: [
       { label: "Wing", value: "SPS" },
@@ -298,7 +299,7 @@ export const MAGAZINE_EVENTS = [
     id: 'techtour-2026',
     order: 9,
     template: 'DETAILED',
-    title: "Techtour",
+    title: "Tech Tour",
     category: "Industrial Visit",
     wing: "IEEE-SJCE",
     date: "3 July 2026",
@@ -341,7 +342,7 @@ export const MAGAZINE_EVENTS = [
     highlights: [
       "Indian Space Programme",
       "Achievements & future horizons",
-      "Instill motivation",
+      "Inspiration for future explorers",
     ],
     photos: [],
     stats: [
@@ -364,7 +365,7 @@ export const MAGAZINE_EVENTS = [
     description:
       "Joint technical session by SPS and RAS exploring search-based, sampling-based, and visual motion planning algorithms for mobile robotics and autonomous navigation using ROS 2.",
     recap:
-      "A joint SPS and RAS session on how robots decide where to go next, covering search-based, sampling-based and visual planning approaches with ROS 2.",
+      "A joint SPS and RAS session on how robots decide where to go next, covering search-based, sampling-based, and visual planning approaches with ROS 2.",
     highlights: [
       "Search & sampling-based planning",
       "Visual motion planning",
@@ -379,8 +380,36 @@ export const MAGAZINE_EVENTS = [
     takeaway: "Planning is the first step to motion.",
   },
   {
-    id: 'cadence-2026',
+    id: 'robotics-17-2026',
     order: 12,
+    template: 'DETAILED',
+    title: "Robotics'17",
+    category: "Flagship Event",
+    wing: "RAS · EDS",
+    date: "29–31 May 2026",
+    venue: "IS Seminar Hall 1",
+    poster: "/photos/events/robotics_17_flagship_2026.jpg",
+    description:
+      "The annual flagship robotics workshop organized jointly by RAS and EDS, guiding participants through microcontroller architecture, sensor integration, motor control, and autonomous navigation.",
+    recap:
+      "Over three days of hands-on building, participants progressed from wiring microcontrollers and sensor arrays to calibrating drive systems and bringing autonomous robots to life.",
+    highlights: [
+      "Microcontroller architecture",
+      "Sensor arrays & motor control",
+      "Autonomous robot navigation",
+    ],
+    photos: [],
+    recapPhotos: false,
+    stats: [
+      { label: "Wings", value: "RAS · EDS" },
+      { label: "Format", value: "Flagship event" },
+      { label: "Duration", value: "3 days" },
+    ],
+    pullQuote: "Beyond circuits — building robots that matter.",
+  },
+  {
+    id: 'cadence-2026',
+    order: 13,
     template: 'DETAILED',
     title: "Cadence Workshop",
     category: "Workshop",
@@ -410,7 +439,7 @@ export const MAGAZINE_EVENTS = [
   },
   {
     id: 'ml-workshop-2026',
-    order: 13,
+    order: 14,
     template: 'DETAILED',
     title: "ML Workshop",
     category: "Flagship Workshop",
@@ -423,7 +452,7 @@ export const MAGAZINE_EVENTS = [
     recap:
       "Participants took machine learning off the laptop and onto the edge, using an ESP32 and an MPU6050 motion sensor to build an air calculator.",
     highlights: [
-      "Machine-learning fundamentals",
+      "Machine learning fundamentals",
       "Modeling in Python",
       "Edge AI on ESP32 & MPU6050",
     ],
@@ -440,7 +469,7 @@ export const MAGAZINE_EVENTS = [
   },
   {
     id: 'tcl-workshop-2026',
-    order: 14,
+    order: 15,
     template: 'DETAILED',
     title: "TCL Workshop",
     category: "Workshop",
@@ -451,15 +480,15 @@ export const MAGAZINE_EVENTS = [
     description:
       "Conducted by Women in Engineering, focusing on Tool Command Language (TCL) scripting for automating digital design flows, synthesis constraints, and simulation regression suites.",
     recap:
-      "IEEE WIE introduced TCL scripting as a practical automation tool for digital design flows, synthesis constraints and simulation regression suites.",
+      "IEEE WIE introduced TCL scripting as a practical automation tool for digital design flows, synthesis constraints, and simulation regression suites.",
     highlights: [
       "TCL scripting",
       "Digital design automation",
       "Simulation regression suites",
     ],
     photos: [
-      "/photos/gallery/gall2.jpg",
-      "/photos/gallery/gall8.jpg",
+      "/photos/events/tcl_workshop_recap_1.jpg",
+      "/photos/events/tcl_workshop_recap_2.jpg",
     ],
     stats: [
       { label: "Wing", value: "WIE" },
@@ -470,7 +499,7 @@ export const MAGAZINE_EVENTS = [
   },
   {
     id: 'prayas-2025',
-    order: 15,
+    order: 16,
     template: 'DETAILED',
     title: "Prayas",
     category: "Outreach",
@@ -500,26 +529,26 @@ export const MAGAZINE_EVENTS = [
   },
   {
     id: 'soldering-dec-2025',
-    order: 16,
+    order: 17,
     template: 'DETAILED',
     title: "Soldering and Etching Workshop",
     category: "Flagship Workshop",
     wing: "EDS",
     date: "19–21 December 2025",
-    venue: "",
+    venue: "IS Seminar Hall, First Floor",
     poster: "/photos/events/soldering.jpeg",
     description:
       "A three-day flagship workshop from the Electron Devices Society, giving students hands-on experience of soldering and etching through theoretical and practical sessions.",
     recap:
-      "Three days of theory and practice brought students face-to-face with the physical craft of electronics: soldering joints, etching boards and learning why precision matters.",
+      "Three days of theory and practice brought students face-to-face with the physical craft of electronics: soldering joints, etching boards, and learning why precision matters.",
     highlights: [
       "Soldering fundamentals",
       "PCB etching",
       "Three days of theory & practice",
     ],
     photos: [
-      "/photos/standfor/robotics_workshop.jpeg",
-      "/photos/gallery/gall4.jpg",
+      "/photos/events/soldering_recap_1.jpg",
+      "/photos/events/soldering_recap_2.jpg",
     ],
     stats: [
       { label: "Wing", value: "EDS" },
@@ -530,7 +559,7 @@ export const MAGAZINE_EVENTS = [
   },
   {
     id: 'sps-inauguration-2025',
-    order: 17,
+    order: 18,
     template: 'DETAILED',
     title: "SPS Wing Inauguration & Tech Talk",
     category: "Chapter Launch",
@@ -548,8 +577,8 @@ export const MAGAZINE_EVENTS = [
       "Automotive DSP applications",
     ],
     photos: [
-      "/photos/gallery/gall8.jpg",
-      "/photos/gallery/gall2.jpg",
+      "/photos/events/sps_inauguration_recap_1.jpg",
+      "/photos/events/sps_inauguration_recap_2.jpg",
     ],
     stats: [
       { label: "Wing", value: "SPS" },
@@ -560,7 +589,7 @@ export const MAGAZINE_EVENTS = [
   },
   {
     id: 'wave-lab-2025',
-    order: 18,
+    order: 19,
     template: 'BRIEF',
     title: "Wave Lab",
     category: "Workshop",
@@ -587,7 +616,7 @@ export const MAGAZINE_EVENTS = [
   },
   {
     id: 'iot-4-2025',
-    order: 19,
+    order: 20,
     template: 'BRIEF',
     title: "IoT 4.0",
     category: "Flagship Workshop",
@@ -614,7 +643,7 @@ export const MAGAZINE_EVENTS = [
   },
   {
     id: 'snap-circuits-2025',
-    order: 20,
+    order: 21,
     template: 'BRIEF',
     title: "Snap Circuits",
     category: "Workshop",
@@ -641,13 +670,13 @@ export const MAGAZINE_EVENTS = [
   },
   {
     id: 'circuitrix-2025',
-    order: 21,
+    order: 22,
     template: 'BRIEF',
     title: "Circuitrix",
     category: "Workshop",
     wing: "IEEE-SJCE",
     date: "25 October 2025",
-    venue: "",
+    venue: "IS Seminar Hall, First Floor",
     poster: "/photos/events/circuitrix_2025.jpg",
     description:
       "A hands-on session designed to help students explore, create and simulate both analog and digital circuits using powerful circuit simulation tools.",
@@ -668,7 +697,7 @@ export const MAGAZINE_EVENTS = [
   },
   {
     id: 'electroclues-2025',
-    order: 22,
+    order: 23,
     template: 'BRIEF',
     title: "Electroclues",
     category: "Competition",
@@ -695,13 +724,13 @@ export const MAGAZINE_EVENTS = [
   },
   {
     id: 'pre-conference-iceteg-2025',
-    order: 23,
+    order: 24,
     template: 'BRIEF',
     title: "Pre-Conference Workshop (AI & Digital Twins - ICETEG 2025)",
     category: "Workshop",
     wing: "IEEE-SJCE",
     date: "9 October 2025",
-    venue: "",
+    venue: "IS Seminar Hall, SJCE",
     poster: "/photos/events/pre_conference_iceteg_2025.jpg",
     description:
       "Pre-conference workshop for ICETEG 2025 in association with MathWorks and Hub Energy. Explored AI and digital twins in energy systems, battery life prediction, and automated VLSI design with Dr. Puneeth S.B. and Anand Mukhopadhyay at IS Seminar Hall.",
@@ -722,7 +751,7 @@ export const MAGAZINE_EVENTS = [
   },
   {
     id: 'robotics-16-2025',
-    order: 24,
+    order: 25,
     template: 'DETAILED',
     title: "Robotics'16",
     category: "Flagship Event",
@@ -733,26 +762,26 @@ export const MAGAZINE_EVENTS = [
     description:
       "A four-day flagship robotics event featuring hands-on builds that introduced participants to wireless robot control and autonomous navigation. From Bluetooth-controlled bots to IR-based and PID-controlled line followers, participants explored robotics through practical implementation.",
     recap:
-      "A four-day flagship robotics event featuring hands-on builds that introduced participants to wireless robot control and autonomous navigation. From Bluetooth-controlled bots to IR-based and PID-controlled line followers, participants explored robotics through practical implementation.",
+      "Across four days of hands-on builds, participants progressed from Bluetooth app control to dual-IR and PID line-following bots, turning theory into autonomous motion.",
     highlights: [
       "Bluetooth App-Controlled Bot: Built using an HC-05 Bluetooth module and MIT App Inventor for wireless control.",
       "Dual-IR Line Follower: Uses two IR sensors positioned on either side of the front wheel to detect and follow a line.",
       "PID Line Follower: Implements PID control for improved accuracy and smoother path tracking.",
     ],
     photos: [
-      "/photos/standfor/robotics_workshop.jpeg",
-      "/photos/gallery/gall4.jpg",
+      "/photos/events/robotics_16_recap_1.jpg",
+      "/photos/events/robotics_16_recap_2.jpg",
     ],
     stats: [
       { label: "Wings", value: "RAS · EDS" },
       { label: "Format", value: "Flagship event" },
       { label: "Duration", value: "4 days" },
     ],
-    pullQuote: "From wireless app control to PID precision—building smart bots, step by step.",
+    pullQuote: "From wireless app control to PID precision — building smart bots, step by step.",
   },
   {
     id: 'tech-tour-2025',
-    order: 25,
+    order: 26,
     template: 'BRIEF',
     title: "Tech Tour 2025 (ISRO ISTRAC & CeNSE IISc)",
     category: "Industrial Visit",
@@ -761,9 +790,9 @@ export const MAGAZINE_EVENTS = [
     venue: "ISRO ISTRAC & CeNSE IISc, Bengaluru",
     poster: "/photos/events/techtour_2025.jpg",
     description:
-      "An exclusive technical tour for IEEE-SJCE members visiting ISRO’s Telemetry, Tracking and Command Network (ISTRAC) and the Centre for Nano Science and Engineering (CeNSE) at IISc Bangalore, gaining firsthand exposure to mission control and semiconductor cleanrooms.",
+      "An exclusive technical tour for IEEE-SJCE members visiting ISRO's Telemetry, Tracking and Command Network (ISTRAC) and the Centre for Nano Science and Engineering (CeNSE) at IISc Bengaluru, gaining firsthand exposure to mission control and semiconductor cleanrooms.",
     recap:
-      "An exclusive tour that took members inside ISRO’s ISTRAC mission control and the CeNSE cleanrooms at IISc Bangalore.",
+      "An exclusive tour that took members inside ISRO's ISTRAC mission control and the CeNSE cleanrooms at IISc Bengaluru.",
     highlights: [
       "ISRO ISTRAC visit",
       "CeNSE, IISc cleanrooms",
@@ -779,7 +808,7 @@ export const MAGAZINE_EVENTS = [
   },
   {
     id: 'sql-bootcamp-2025',
-    order: 26,
+    order: 27,
     template: 'BRIEF',
     title: "SQL Bootcamp",
     category: "Bootcamp",
@@ -790,7 +819,7 @@ export const MAGAZINE_EVENTS = [
     description:
       "The Women in Engineering wing conducted an intensive two-day online SQL Bootcamp on Google Meet. Students explored relational DBMS concepts, mastered queries from basic SELECT filters to multi-table joins and aggregation, and tackled interactive Slido quizzes and mini-projects.",
     recap:
-      "WIE’s online SQL Bootcamp moved students from basic SELECT filters to multi-table joins and aggregation, with interactive quizzes and mini-projects along the way.",
+      "WIE's online SQL Bootcamp moved students from basic SELECT filters to multi-table joins and aggregation, with interactive quizzes and mini-projects along the way.",
     highlights: [
       "Relational DBMS concepts",
       "Queries & multi-table joins",
@@ -806,7 +835,7 @@ export const MAGAZINE_EVENTS = [
   },
   {
     id: 'techkshetra-2025',
-    order: 27,
+    order: 28,
     template: 'BRIEF',
     title: "Techkshetra 2025",
     category: "Competition",
@@ -817,7 +846,7 @@ export const MAGAZINE_EVENTS = [
     description:
       "State-level inter-college technical project exposition organized by RAS in association with IEEE Mysuru Subsection. Showcased hardware and software innovations across Category I (1st/2nd years) and Category II (3rd/4th years) spanning AI, robotics, IoT, and drones.",
     recap:
-      "Techkshetra brought together student innovators from across the state to showcase hardware and software projects spanning AI, robotics, IoT and drones.",
+      "Techkshetra brought together student innovators from across the state to showcase hardware and software projects spanning AI, robotics, IoT, and drones.",
     highlights: [
       "State-level project exposition",
       "AI, robotics, IoT & drones",
@@ -833,7 +862,7 @@ export const MAGAZINE_EVENTS = [
   },
   {
     id: 'ai-expert-talk-2025',
-    order: 28,
+    order: 29,
     template: 'BRIEF',
     title: "AI Expert Talk and Ideathon",
     category: "Expert Talk",
@@ -842,9 +871,9 @@ export const MAGAZINE_EVENTS = [
     venue: "SJCE, Mysuru",
     poster: "/photos/events/ai_expert_talk_2025.png",
     description:
-      "STRONG – Scientific Research for NextGen GirlGeeks was organised by the MCAA India Chapter, funded by the European Union, and supported by the MCAA-Mednight Project, IEEE Mysore Subsection and IEEE-SJCE. The event aimed to inspire young women to pursue careers in science and research.",
+      "STRONG – Scientific Research for NextGen GirlGeeks was organized by the MCAA India Chapter, funded by the European Union, and supported by the MCAA-Mednight Project, IEEE Mysore Subsection, and IEEE-SJCE. The event aimed to inspire young women to pursue careers in science and research.",
     recap:
-      "An expert talk and ideathon designed to encourage young women to pursue science and research, bringing together IEEE-SJCE and partner organisations for a day of ideas.",
+      "An expert talk and ideathon designed to encourage young women to pursue science and research, bringing together IEEE-SJCE and partner organizations for a day of ideas.",
     highlights: [
       "Expert talks & ideathon",
       "Women in science & research",
@@ -860,7 +889,7 @@ export const MAGAZINE_EVENTS = [
   },
   {
     id: 'soldering-jan-2025',
-    order: 29,
+    order: 30,
     template: 'BRIEF',
     title: "Soldering and Etching Workshop",
     category: "Workshop",
@@ -887,7 +916,7 @@ export const MAGAZINE_EVENTS = [
   },
   {
     id: 'control-guidance-2024',
-    order: 30,
+    order: 31,
     template: 'BRIEF',
     title: "Tech Talk: Control and Guidance Systems in Space",
     category: "Technical Talk",
@@ -914,7 +943,7 @@ export const MAGAZINE_EVENTS = [
   },
   {
     id: 'iot-3-2024',
-    order: 31,
+    order: 32,
     template: 'BRIEF',
     title: "IoT-3.0 Workshop",
     category: "Workshop",
@@ -941,7 +970,7 @@ export const MAGAZINE_EVENTS = [
   },
   {
     id: 'snap-circuits-2024',
-    order: 32,
+    order: 33,
     template: 'BRIEF',
     title: "Snap Circuits",
     category: "Workshop",
@@ -968,7 +997,7 @@ export const MAGAZINE_EVENTS = [
   },
   {
     id: 'fun-finity-2024',
-    order: 33,
+    order: 34,
     template: 'BRIEF',
     title: "Fun-Finity",
     category: "Fun Day",
@@ -977,13 +1006,13 @@ export const MAGAZINE_EVENTS = [
     venue: "IS Seminar Hall, SJCE",
     poster: "/photos/events/fun_finity_2024.jpg",
     description:
-      "A vibrant freshers welcome social gathering in IS Seminar Hall designed for newcomers to bond with Executive Committee members through icebreakers, team building games, and insights into technical initiatives.",
+      "A vibrant freshers welcome social gathering in IS Seminar Hall designed for newcomers to bond with Executive Committee members through icebreakers, team-building games, and insights into technical initiatives.",
     recap:
-      "A freshers welcome social that broke the ice with games, team building and a first look at the technical initiatives waiting ahead.",
+      "A freshers welcome social that broke the ice with games, team building, and a first look at the technical initiatives waiting ahead.",
     highlights: [
       "Freshers welcome social",
       "Icebreakers & team games",
-      "Meet the Execom",
+      "Meet the ExeCom",
     ],
     photos: [],
     stats: [
@@ -995,7 +1024,7 @@ export const MAGAZINE_EVENTS = [
   },
   {
     id: 'spicelab-2024',
-    order: 34,
+    order: 35,
     template: 'BRIEF',
     title: "SpiceLab",
     category: "Workshop",
@@ -1022,7 +1051,7 @@ export const MAGAZINE_EVENTS = [
   },
   {
     id: 'quiz-quake-2024',
-    order: 35,
+    order: 36,
     template: 'DETAILED',
     title: "Quiz Quake",
     category: "Competition",
@@ -1033,15 +1062,14 @@ export const MAGAZINE_EVENTS = [
     description:
       "A four-round technical and aptitude quiz competition for first- and second-year students organized jointly by EDS, RAS, and WIE. Featured aptitude challenges, riddles, logo identification, and engineering puzzles.",
     recap:
-      "A four-round technical and aptitude quiz that tested riddles, logo identification and engineering puzzles across the first and second years.",
+      "A four-round technical and aptitude quiz that tested riddles, logo identification, and engineering puzzles across the first and second years.",
     highlights: [
       "Four-round quiz",
       "Aptitude & riddles",
       "Engineering puzzles",
     ],
     photos: [
-      "/photos/gallery/gall5.jpg",
-      "/photos/gallery/gall9.jpg",
+      "/photos/events/quiz_quake_recap_1.jpg",
     ],
     stats: [
       { label: "Wings", value: "EDS · RAS · WIE" },
@@ -1052,7 +1080,7 @@ export const MAGAZINE_EVENTS = [
   },
   {
     id: 'tuxedo-2023',
-    order: 36,
+    order: 37,
     template: 'DETAILED',
     title: "TUXEDO'23",
     category: "Technical Fest",
@@ -1061,9 +1089,9 @@ export const MAGAZINE_EVENTS = [
     venue: "SJCE, Mysuru",
     poster: "/photos/events/tuxedo_2023.jpg",
     description:
-      "IEEE-SJCE's odd-semester technical fest brought a week of workshops, contests and events, including Snap Circuits, Web Dev Bootcamp and Scribble.",
+      "IEEE-SJCE's odd-semester technical fest brought a week of workshops, contests, and events, including Snap Circuits, Web Dev Bootcamp, and Scribble.",
     recap:
-      "A week-long technical festival that filled the calendar with workshops, contests and hands-on events — a snapshot of IEEE-SJCE at its most energetic.",
+      "A week-long technical festival that filled the calendar with workshops, contests, and hands-on events — a snapshot of IEEE-SJCE at its most energetic.",
     highlights: [
       "Week-long technical fest",
       "Workshops & contests",
@@ -1082,7 +1110,7 @@ export const MAGAZINE_EVENTS = [
   },
   {
     id: 'web-dev-2023',
-    order: 37,
+    order: 38,
     template: 'BRIEF',
     title: "Web Dev Bootcamp",
     category: "Bootcamp",
@@ -1109,7 +1137,7 @@ export const MAGAZINE_EVENTS = [
   },
   {
     id: 'snap-circuits-2023',
-    order: 38,
+    order: 39,
     template: 'BRIEF',
     title: "Snap Circuits",
     category: "Workshop",
@@ -1144,7 +1172,7 @@ export const MAGAZINE_SUMMARY = (() => {
   return {
     stories: MAGAZINE_EVENTS.length,
     features: MAGAZINE_EVENTS.filter((event) => event.template === 'DETAILED').length,
-    standards: MAGAZINE_EVENTS.filter((event) => event.template === 'STANDARD').length,
+    standards: MAGAZINE_EVENTS.filter((event) => event.template === 'BRIEF').length,
     years: years.size,
     wings: wings.size,
   }

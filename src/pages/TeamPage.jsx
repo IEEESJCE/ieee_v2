@@ -23,11 +23,11 @@ const CATEGORIES = [
     label: "Executive Committee",
     color: "#2563EB",
   },
-  { key: "membership_development_committee", label: "MDC", color: "#0EA5E9" },
+  { key: "membership_development_committee", label: "MDC", color: "#0369A1" },
   {
     key: "electron_devices_society",
     label: "EDS",
-    color: "#0284C7",
+    color: "#075985",
   },
   {
     key: "robotics_and_automation_society",
@@ -104,6 +104,10 @@ const CURRENT_EXECUTIVE_COMMITTEE = [
     src: "/photos/members25-26/Apoorva H N.jpg",
     linkedin: "https://www.linkedin.com/in/apoorva-h-n-9b7b542b1",
     gmail: "hmapoorvahn@gmail.com",
+    imageStyle: {
+      transform: "scale(1.48) translateZ(0)",
+      transformOrigin: "center 52%",
+    },
   },
   {
     name: "Arjun A Bharadwaj",
@@ -224,9 +228,13 @@ const CURRENT_EXECUTIVE_COMMITTEE = [
   {
     name: "Ruchitha S",
     post: "Reporter",
-    src: "",
+    src: "/photos/members26-27/Ruchitha_S.jpg",
     linkedin: "https://www.linkedin.com/in/ruchitha-s-bb33203a0",
     gmail: "ruchisrini13@gmail.com",
+    imageStyle: {
+      transform: "scale(1.6) translateZ(0)",
+      transformOrigin: "center 98%",
+    },
   },
 ];
 
@@ -324,9 +332,13 @@ const SIGNAL_PROCESSING_SOCIETY = [
     name: "Priya N Madanbhavi",
     post: "TREASURER",
     type: "signal_processing_society",
-    src: "",
+    src: "/photos/members26-27/Priya_N_Madanbhavi.jpg",
     linkedin: "https://www.linkedin.com/in/priya-madanbhavi",
     gmail: "madanbhavip@gmail.com",
+    imageStyle: {
+      transform: "scale(1.02) translateZ(0)",
+      transformOrigin: "center 14%",
+    },
   },
   {
     name: "Manogna S",
@@ -493,7 +505,7 @@ const WOMEN_IN_ENGINEERING = [
     post: "CHAIRPERSON",
     type: "women_in_engineering",
     src: "/photos/members25-26/Anagha V Bhat.jpeg",
-    linkedin: "http://linkedin.com/in/anagha-v-bhat-012195361",
+    linkedin: "https://linkedin.com/in/anagha-v-bhat-012195361",
     gmail: "anaghavbhat13@gmail.com",
   },
   {
@@ -501,7 +513,7 @@ const WOMEN_IN_ENGINEERING = [
     post: "VICE CHAIRPERSON",
     type: "women_in_engineering",
     src: "/photos/members25-26/Pratham MS.jpeg",
-    linkedin: "http://www.linkedin.com/in/pratham-ms-1312i",
+    linkedin: "https://www.linkedin.com/in/pratham-ms-1312i",
     gmail: "prathamms01@gmail.com",
   },
   {
@@ -718,68 +730,100 @@ const AEROSPACE_AND_ELECTRONIC_SYSTEMS_SOCIETY = [
 /* ─── Computer Society (Newly Inaugurated Roster) ─── */
 const COMPUTER_SOCIETY = [
   {
-    name: "Mansoor",
+    name: "Mohamed Mansoor Khateeb",
     post: "CHAIRMAN",
     type: "computer_society",
-    src: "",
+    src: "/photos/members26-27/Mohamed_Mansoor_Khateeb.jpg",
     linkedin: "",
     gmail: "",
+    imageStyle: {
+      transform: "scale(1.55) translateZ(0)",
+      transformOrigin: "center 96%",
+    },
   },
   {
     name: "Chandana Prakash",
     post: "VICE CHAIR / PR LEAD",
     type: "computer_society",
-    src: "",
+    src: "/photos/members26-27/Chandana_Prakash.jpg",
     linkedin: "",
     gmail: "",
+    imageStyle: {
+      transform: "scale(1.5) translateZ(0)",
+      transformOrigin: "center 94%",
+    },
   },
   {
     name: "Vansh Rathore",
     post: "SECRETARY",
     type: "computer_society",
-    src: "",
+    src: "/photos/members26-27/Vansh_Rathore.jpg",
     linkedin: "https://www.linkedin.com/in/vansh-r-918b15275/",
     gmail: "vanshrathore68@gmail.com",
+    imageStyle: {
+      transform: "scale(1.02) translateZ(0)",
+      transformOrigin: "center top",
+    },
   },
   {
     name: "Enosh S Borges",
     post: "EDITOR-IN-CHIEF / TREASURER",
     type: "computer_society",
-    src: "",
-    linkedin: "",
-    gmail: "",
+    src: "/photos/members26-27/Enosh_S_Borges.jpg",
+    linkedin: "https://www.linkedin.com/in/enosh-s-borges",
+    gmail: "enosh.s.borges@gmail.com",
+    imageStyle: {
+      transform: "scale(1.5) translateZ(0)",
+      transformOrigin: "center 96%",
+    },
   },
   {
     name: "H K Puneet",
     post: "TECH LEAD",
     type: "computer_society",
-    src: "",
-    linkedin: "",
-    gmail: "",
+    src: "/photos/members26-27/H_K_Puneet.jpg",
+    linkedin: "https://www.linkedin.com/in/h-k-puneet-170a5634b",
+    gmail: "hkp62472@gmail.com",
+    imageStyle: {
+      transform: "scale(1.5) translateZ(0)",
+      transformOrigin: "center 94%",
+    },
   },
   {
     name: "Ishit Barman",
     post: "TECH LEAD",
     type: "computer_society",
-    src: "",
-    linkedin: "",
-    gmail: "",
+    src: "/photos/members26-27/Ishit_Barman.jpg",
+    linkedin: "https://www.linkedin.com/in/ishit-barman",
+    gmail: "ishitbarman2006@gmail.com",
+    imageStyle: {
+      transform: "scale(1.5) translateZ(0)",
+      transformOrigin: "center 94%",
+    },
   },
   {
-    name: "Ruchita",
+    name: "Ruchitha",
     post: "CREATIVE LEAD",
     type: "computer_society",
-    src: "",
+    src: "/photos/members26-27/Ruchitha_S.jpg",
     linkedin: "",
     gmail: "",
+    imageStyle: {
+      transform: "scale(1.6) translateZ(0)",
+      transformOrigin: "center 98%",
+    },
   },
   {
-    name: "Binita",
+    name: "Binitta Manoj",
     post: "EVENT LEAD",
     type: "computer_society",
-    src: "",
-    linkedin: "",
-    gmail: "",
+    src: "/photos/members26-27/Binitta_Manoj.jpg",
+    linkedin: "https://www.linkedin.com/in/binitta-manoj",
+    gmail: "binitta20@gmail.com",
+    imageStyle: {
+      transform: "scale(1.6) translateZ(0)",
+      transformOrigin: "center 98%",
+    },
   },
 ];
 

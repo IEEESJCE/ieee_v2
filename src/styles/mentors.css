@@ -262,7 +262,8 @@
   transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.mnt-card:hover .mnt-footer {
+.mnt-card:hover .mnt-footer,
+.mnt-card:focus-within .mnt-footer {
   transform: translateY(0);
 }
 

@@ -31,7 +31,7 @@ const EVENTS = [
   {
     id: 3,
     title: 'IoT Workshop',
-    content: 'Annual connected devices bootcamp exploring ESP32 microcontrollers, sensor telemetry streams, MQTT cloud brokers, and smart edge automation.',
+    content: 'Annual connected devices bootcamp exploring Raspberry Pi Pico 2W microcontrollers, MQTT cloud brokers, and smart edge automation.',
     img: '/photos/events/iot_4_0_2025.jpg',
     icon: <Wifi size={18} />,
     accent: '#00F5D4',
@@ -57,7 +57,7 @@ const EVENTS = [
   },
   {
     id: 6,
-    title: 'Latex Workshop',
+    title: 'LaTeX Workshop',
     content: 'Professional typesetting software workshop teaching students to structure, format, and render publication-grade IEEE papers and technical documentation.',
     img: '/photos/events/latex_workshop.jpeg',
     icon: <FileText size={18} />,
