@@ -14,14 +14,14 @@ export function MagazineContentsIntro({ pageNumber }) {
     <>
       <PageHeader section="Contents" />
 
-      <div className="mt-3 flex min-h-0 flex-1 flex-col">
+      <div className="mt-2.5 flex min-h-0 flex-1 flex-col [container-type:size]">
         <Kicker>Issue at a glance</Kicker>
-        <h2 className="mag-display mt-1.5 text-[28px] uppercase leading-[0.92] tracking-[-0.03em]">
+        <h2 className="mag-display mt-1 [font-size:clamp(22px,5cqh,30px)] uppercase leading-[0.92] tracking-[-0.03em]">
           In This Issue
         </h2>
         <Rule className="mt-2 w-16" />
 
-        <p className="mt-2 text-[9px] leading-[1.45] text-[var(--mag-ink-soft)]">
+        <p className="mt-2 [font-size:clamp(8.5px,2.1cqh,10.5px)] leading-[1.45] text-[var(--mag-ink-soft)]">
           {MAGAZINE_SUMMARY.stories} stories from across the chapter, gathered into
           one issue and arranged to be read spread by spread.
         </p>

@@ -108,7 +108,7 @@ export default function PrayasSection() {
           </span>
           <h2 className="pry-title">Prayas</h2>
           <p className="pry-lead">
-            PRAYAS is a STEM based outreach program organised by IEEE-SJCE WIE. Volunteers visit educational institutions and
+            PRAYAS is a STEM-based outreach program organized by IEEE-SJCE WIE. Volunteers visit educational institutions and
             teach students from the underprivileged sections of society frequently, in support of
             their academic activities.
           </p>

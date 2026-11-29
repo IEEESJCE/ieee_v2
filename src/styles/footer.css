@@ -205,8 +205,17 @@
   border-bottom: 2px solid #1E293B !important;
 }
 
+:root.light .ft-address,
+:root.light .ft-address a {
+  color: #CBD5E1 !important;
+}
+
+:root.light .ft-address a:hover {
+  color: #38BDF8 !important;
+}
+
 :root.light .ft-links a {
-  color: #94A3B8 !important;
+  color: #CBD5E1 !important;
 }
 
 :root.light .ft-links a:hover {
@@ -232,5 +241,5 @@
 }
 
 :root.light .ft-bottom p {
-  color: #64748B !important;
+  color: #94A3B8 !important;
 }

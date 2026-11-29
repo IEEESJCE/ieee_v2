@@ -24,7 +24,7 @@ const PERKS = [
   { icon: Wrench, title: 'Hands-on Workshops', text: 'Build real projects in robotics, IoT, signal processing, embedded systems and more.', accent: '#3B82F6' },
   { icon: Trophy, title: 'Competitions', text: 'Take part in hackathons, quizzes, flagship events and national-level competitions.', accent: '#EC4899' },
   { icon: BookOpen, title: 'IEEE Xplore & Resources', text: 'Access research papers, magazines, standards and member-only learning resources.', accent: '#00F5D4' },
-  { icon: Users, title: 'Leadership', text: 'Lead societies, organise events and grow as a team player and communicator.', accent: '#60A5FA' },
+  { icon: Users, title: 'Leadership', text: 'Lead societies, organize events and grow as a team player and communicator.', accent: '#60A5FA' },
   { icon: Briefcase, title: 'Career Edge', text: 'Gain mentorship, industry exposure and internship opportunities that strengthen your professional profile.', accent: '#F59E0B' },
 ]
 
@@ -78,9 +78,9 @@ export default function JoinUsPage() {
     <div className="jn-page">
       <header className="jn-hero">
         <UserPlus size={32} className="jn-hero-icon" />
-        <span className="jn-kicker">Membership Drive 2027</span>
+        <span className="jn-kicker">Membership Drive 2026–27</span>
         <h1>Join IEEE-SJCE</h1>
-        <p>Become part of a community that innovates, inspires and engineers. Learn, build and lead with the world&apos;s largest technical professional organisation.</p>
+        <p>Become part of a community that innovates, inspires and engineers. Learn, build and lead with the world&apos;s largest technical professional organization.</p>
         <div className="jn-hero-buttons">
           <a href={MEMBERSHIP_DRIVE_URL} target="_blank" rel="noopener noreferrer" className="nb-btn nb-btn-accent">
             REGISTER NOW <ArrowUpRight size={14} />
@@ -132,7 +132,7 @@ export default function JoinUsPage() {
 
         <div className="jn-cta-card">
           <h2>Ready to get started?</h2>
-          <p>Registrations for the Membership Drive 2027 are open. Secure your spot today.</p>
+          <p>Registrations for the Membership Drive 2026–27 are open. Secure your spot today.</p>
           <a href={MEMBERSHIP_DRIVE_URL} target="_blank" rel="noopener noreferrer" className="nb-btn nb-btn-accent">
             OPEN REGISTRATION FORM <ArrowRight size={14} />
           </a>

@@ -305,6 +305,7 @@
 :root.light .jn-perk-icon {
   background: #F1F5F9 !important;
   border-color: #0F172A !important;
+  color: color-mix(in srgb, var(--chip-accent) 60%, #0F172A) !important;
 }
 
 :root.light .jn-soc-tag {

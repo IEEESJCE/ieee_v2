@@ -160,7 +160,7 @@ export default function AchievementsSection() {
               </div>
               <div className="ach-stat-divider" />
               <div className="ach-stat">
-                <span className="ach-stat-value">30+</span>
+                <span className="ach-stat-value">35+</span>
                 <span className="ach-stat-key">Years</span>
               </div>
             </div>

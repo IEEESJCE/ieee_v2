@@ -104,10 +104,10 @@ const MagazineBook = forwardRef(function MagazineBook(
       width={400}
       height={560}
       size="stretch"
-      minWidth={230}
-      maxWidth={430}
-      minHeight={392}
-      maxHeight={600}
+      minWidth={240}
+      maxWidth={450}
+      minHeight={336}
+      maxHeight={630}
       showCover
       drawShadow
       flippingTime={820}

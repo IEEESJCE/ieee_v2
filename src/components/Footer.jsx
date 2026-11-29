@@ -12,7 +12,7 @@ const LINKS = [
   { label: 'IEEE AESS', href: 'https://ieee-aess.org/' },
   { label: 'IEEE CS', href: 'https://www.computer.org/' },
   { label: 'IEEE Bangalore', href: 'https://ieeebangalore.org/' },
-  { label: 'IEEE RAS', href: 'http://www.ieee-ras.org/' },
+  { label: 'IEEE RAS', href: 'https://www.ieee-ras.org/' },
 ]
 
 const SOCIAL = [
@@ -77,7 +77,7 @@ export default function Footer() {
       </div>
 
       <div className="ft-bottom">
-        <p>© 2026 IEEE-SJCE · Developed by the Web-Dev Board at IEEE-SJCE</p>
+        <p>© 2026 IEEE-SJCE · Developed by the Web Development Board at IEEE-SJCE</p>
       </div>
     </footer>
   )

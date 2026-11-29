@@ -76,7 +76,7 @@ export default function BoardsPage() {
                 </div>
 
                 <div className="brd-card-lottie">
-                  <iframe title="" src={board.animation} />
+                  <iframe title={`${board.title} illustration`} loading="lazy" src={board.animation} />
                 </div>
 
                 <p className="brd-card-about">{board.about}</p>

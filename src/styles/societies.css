@@ -872,3 +872,10 @@
 .light .soc-event-tile p {
   color: #334155 !important;
 }
+
+:root.light .soc-event-idx,
+.light .soc-event-idx,
+:root.light .soc-rail-btn:not(.soc-rail-active) .soc-rail-idx,
+:root.light .soc-rail-btn:not(.soc-rail-active) .soc-rail-icon {
+  color: color-mix(in srgb, var(--stage-accent, var(--rail-accent, #2563EB)) 60%, #0F172A) !important;
+}

@@ -57,7 +57,7 @@ const EVENTS = [
   },
   {
     id: 6,
-    title: 'Latex Workshop',
+    title: 'LaTeX Workshop',
     content: 'Professional typesetting software workshop teaching students to structure, format, and render publication-grade IEEE papers and technical documentation.',
     img: '/photos/events/latex_workshop.jpeg',
     icon: <FileText size={18} />,

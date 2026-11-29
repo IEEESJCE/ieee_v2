@@ -26,6 +26,7 @@ export default function MagazineSection() {
   const autoOpenRef = useRef(false)
   const openTimerRef = useRef(null)
   const pendingGotoRef = useRef(null)
+  const didMountRef = useRef(false)
 
   const handleFlip = useCallback((event) => {
     if (typeof event?.data === 'number') {
@@ -65,18 +66,35 @@ export default function MagazineSection() {
     [tryAutoOpen]
   )
 
+  const snapToSectionStart = useCallback(() => {
+    const sec = document.getElementById('events-section')
+    if (!sec) return
+    const targetEl = sec.closest('.pin-spacer') || sec
+    const navH = document.querySelector('.nb-nav')?.offsetHeight ?? 58
+    const top = Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - navH)
+    window.scrollTo({ top, behavior: 'instant' })
+  }, [])
+
   const openMagazine = useCallback(() => {
     autoOpenRef.current = true
     setCurrentPage(0)
     setIsOpen(true)
-  }, [])
+    window.setTimeout(() => {
+      window.dispatchEvent(new Event('ieee:magazine-toggle'))
+      snapToSectionStart()
+    }, 60)
+  }, [snapToSectionStart])
 
   const closeMagazine = useCallback(() => {
     autoOpenRef.current = false
     window.clearTimeout(openTimerRef.current)
     setIsOpen(false)
     setCurrentPage(0)
-  }, [])
+    window.setTimeout(() => {
+      window.dispatchEvent(new Event('ieee:magazine-toggle'))
+      snapToSectionStart()
+    }, 60)
+  }, [snapToSectionStart])
 
   const flipPrev = useCallback(() => {
     const instance = bookRef.current?.pageFlip()
@@ -109,6 +127,17 @@ export default function MagazineSection() {
       if (instance) instance.turnToPage(target)
     }
   }, [])
+
+  useEffect(() => {
+    if (!didMountRef.current) {
+      didMountRef.current = true
+      return undefined
+    }
+    const t = window.setTimeout(() => {
+      window.dispatchEvent(new Event('ieee:magazine-toggle'))
+    }, 120)
+    return () => window.clearTimeout(t)
+  }, [isOpen])
 
   useEffect(() => {
     if (!isOpen) {
@@ -191,38 +220,38 @@ export default function MagazineSection() {
   return (
     <section
       id="events-section"
-      className="magazine-scope relative overflow-hidden border-t border-[var(--border-color)] bg-[var(--bg)] px-4 py-6 sm:px-6 lg:px-8"
+      className={`magazine-scope scroll-mt-[58px] md:scroll-mt-[72px] relative overflow-hidden border-t border-[var(--border-color)] bg-[var(--bg)] px-4 sm:px-6 lg:px-8 ${
+        isOpen ? 'py-3 sm:py-3.5' : 'py-6 sm:py-8'
+      }`}
     >
-      {/* quiet geometric backdrop that belongs to the existing theme */}
+      {/* quiet geometric backdrop anchored to edges so open/back cover stays clean */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="absolute -left-24 top-16 h-64 w-64 rounded-full border-[18px] border-[var(--accent)] opacity-[0.045]" />
         <div className="absolute -right-20 bottom-10 h-80 w-80 rotate-12 border-[18px] border-[var(--mag-yellow)] opacity-[0.05]" />
-        <div className="absolute left-1/2 top-1/4 h-px w-48 -translate-x-1/2 bg-[var(--accent)] opacity-20" />
-        <div className="absolute left-1/2 top-1/4 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[var(--accent)] opacity-30" />
       </div>
 
       <div className="relative z-10 mx-auto flex min-h-[calc(100vh-72px)] w-full max-w-[1440px] flex-col">
         <header className="shrink-0 text-center">
-          <span className="mag-mono inline-flex items-center gap-2 border border-[var(--border-color)] bg-[var(--bg-card)] px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.28em] text-[var(--accent)] shadow-[3px_3px_0_var(--border-color)]">
+          <span className="mag-mono inline-flex items-center gap-2 border border-[var(--border-color)] bg-[var(--bg-card)] px-2.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.26em] text-[var(--accent)] shadow-[3px_3px_0_var(--border-color)]">
             <img
               src="/logo.png"
               alt=""
-              className="h-5 w-5 rounded-full border border-[var(--border-color)] bg-white object-contain"
+              className="h-4 w-4 rounded-full border border-[var(--border-color)] bg-white object-contain"
             />
             Our Journey · The Chronicle
           </span>
-          <h2 className="mag-display mt-3 text-[clamp(1.9rem,3.6vw,2.9rem)] uppercase leading-[0.95] tracking-[-0.02em] text-[var(--primary-strong)]">
+          <h2 className="mag-display mt-1.5 text-[clamp(1.5rem,2.9vw,2.35rem)] uppercase leading-[0.95] tracking-[-0.02em] text-[var(--primary-strong)]">
             The <span className="text-[var(--accent)]">IEEE Chronicle</span>
           </h2>
-          <p className="mx-auto mt-1.5 max-w-[520px] text-[12px] leading-relaxed text-[var(--text-muted)] sm:text-[13px]">
+          <p className="mx-auto mt-1 max-w-[520px] text-[11.5px] leading-snug text-[var(--text-muted)] sm:text-[12.5px]">
             {MAGAZINE_META.tagline} An editorial record of the events, people and
             ideas that shaped IEEE-SJCE.
           </p>
         </header>
 
-        <div className="relative flex min-h-0 flex-1 items-center justify-center py-4">
+        <div className="relative flex min-h-0 flex-1 items-center justify-center py-2">
           {!isOpen ? (
-            <div className="grid w-full max-w-[1180px] items-center gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12">
+            <div className="grid w-full max-w-[1180px] items-center gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12">
               <div className="order-2 lg:order-1">
                 <IntroPanel onOpen={openMagazine} />
               </div>
@@ -233,7 +262,7 @@ export default function MagazineSection() {
           ) : (
             <div className="mag-open-enter flex w-full flex-col items-center overflow-x-hidden">
               <div className="flex w-full min-w-0 items-center justify-center overflow-x-hidden">
-                <div className="mx-auto w-full min-w-0 max-w-[min(340px,calc(100svh_-_300px)*0.714)] md:max-w-[min(860px,calc((100svh_-_315px)*1.43))]">
+                <div className="mag-shell-width mx-auto min-w-0">
                   <MagazineBook
                     ref={bookRef}
                     onGoto={gotoPage}
@@ -245,7 +274,7 @@ export default function MagazineSection() {
                 </div>
               </div>
 
-              <div className="mt-2 w-full max-w-[min(370px,calc(100svh_-_320px)*0.714)] md:max-w-[min(860px,calc((100svh_-_315px)*1.43))] border-2 border-[var(--mag-ink)] bg-[var(--mag-paper)] px-2 py-1.5 text-[var(--mag-ink)] shadow-[4px_4px_0_rgba(17,17,17,0.2)]">
+              <div className="mag-shell-width mt-2 border-2 border-[var(--mag-ink)] bg-[var(--mag-paper)] px-2.5 py-1.5 text-[var(--mag-ink)] shadow-[4px_4px_0_rgba(17,17,17,0.2)]">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5">
                     <BookControl
@@ -390,7 +419,7 @@ function ClosedBook({ onOpen }) {
         type="button"
         onClick={onOpen}
         aria-label="Open The IEEE Chronicle magazine"
-        className="mag-closed-book group block w-[min(78vw,300px)] text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg)] sm:w-[320px] lg:w-[345px]"
+        className="mag-closed-book group block w-[min(64vw,245px)] text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg)] sm:w-[300px] lg:w-[345px]"
       >
         <div className="mag-closed-book-inner relative">
           <div className="absolute -left-3 bottom-2 top-2 w-3 rounded-l-sm border border-black bg-[#111]" />

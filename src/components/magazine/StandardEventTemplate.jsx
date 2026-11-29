@@ -40,14 +40,14 @@ function BriefPoster({ src, title }) {
   )
 }
 
-function BriefPage({ event, pageNumber, companion }) {
+function BriefPage({ event, pageNumber }) {
   return (
     <div className="relative flex h-full flex-col overflow-hidden">
       <PageHeader section={event.category} />
 
       <span
         aria-hidden="true"
-        className="mag-display pointer-events-none absolute -right-1 top-9 text-[78px] leading-none tracking-[-0.06em] text-[var(--mag-ink)] opacity-[0.045]"
+        className="mag-display pointer-events-none absolute right-1 top-9 text-[68px] leading-none tracking-[-0.06em] text-[var(--mag-ink)] opacity-[0.045]"
       >
         {pad(event.order)}
       </span>
@@ -76,8 +76,8 @@ function BriefPage({ event, pageNumber, companion }) {
           <p
             className={
               event.poster
-                ? 'shrink-0 [font-size:clamp(6.2px,1.8cqh,9px)] leading-[1.4] text-[var(--mag-ink-soft)]'
-                : 'shrink-0 [font-size:clamp(6.8px,2cqh,9.5px)] leading-[1.45] text-[var(--mag-ink-soft)]'
+                ? 'shrink-0 [font-size:clamp(7.5px,2.05cqh,10px)] leading-[1.42] text-[var(--mag-ink-soft)]'
+                : 'shrink-0 [font-size:clamp(8.5px,2.3cqh,10.75px)] leading-[1.48] text-[var(--mag-ink-soft)]'
             }
           >
             <span className="mag-display float-left mr-1.5 text-[1.9em] leading-none text-[var(--mag-ink)]">
@@ -93,20 +93,11 @@ function BriefPage({ event, pageNumber, companion }) {
                 items={event.highlights}
                 limit={3}
                 className="mt-1"
-                itemClassName="[font-size:clamp(6px,1.75cqh,9px)] leading-tight"
+                itemClassName="[font-size:clamp(7.25px,1.95cqh,9.5px)] leading-tight"
               />
             </div>
           )}
 
-          <div className="mt-auto shrink-0 space-y-1.5">
-            {companion && (
-              <div className="flex items-center justify-end border-t border-[var(--mag-line)] pt-1 text-[5.5px]">
-                <span className="mag-display w-full whitespace-normal break-words text-right [font-size:clamp(6px,1.5cqh,7.5px)] uppercase leading-[1.15]">
-                  <KeepIoT text={companion.title} />
-                </span>
-              </div>
-            )}
-          </div>
         </div>
       </div>
 
@@ -115,15 +106,15 @@ function BriefPage({ event, pageNumber, companion }) {
   )
 }
 
-export function briefEventPage(event, pageIndex, companion) {
+export function briefEventPage(event, pageIndex) {
   const side = pageIndex % 2 === 0 ? 'right' : 'left'
   return (
     <BookPage key={`${event.id}-brief`} side={side}>
-      <BriefPage event={event} pageNumber={pageIndex + 1} companion={companion} />
+      <BriefPage event={event} pageNumber={pageIndex + 1} />
     </BookPage>
   )
 }
 
-export default function StandardEventTemplate({ event, pageIndex, companion }) {
-  return briefEventPage(event, pageIndex, companion)
+export default function StandardEventTemplate({ event, pageIndex }) {
+  return briefEventPage(event, pageIndex)
 }

@@ -249,6 +249,10 @@
   color: #0F172A !important;
 }
 
+:root.light .flg-panel-label {
+  color: color-mix(in srgb, var(--panel-accent, #2563EB) 60%, #0F172A) !important;
+}
+
 :root.light .flg-panel-desc {
   color: #475569 !important;
 }
@@ -265,7 +269,7 @@
 }
 
 :root.light .flg-register:hover {
-  background: var(--panel-accent, #2563EB) !important;
+  background: color-mix(in srgb, var(--panel-accent, #2563EB) 62%, #0F172A) !important;
   color: #FFFFFF !important;
   box-shadow: 6px 6px 0 0 #0F172A !important;
 }
