@@ -232,8 +232,8 @@ const CURRENT_EXECUTIVE_COMMITTEE = [
     linkedin: "https://www.linkedin.com/in/ruchitha-s-bb33203a0",
     gmail: "ruchisrini13@gmail.com",
     imageStyle: {
-      transform: "scale(1.6) translateZ(0)",
-      transformOrigin: "center 98%",
+      transform: "scale(1.15) translateZ(0)",
+      transformOrigin: "center 20%",
     },
   },
 ];
@@ -809,8 +809,8 @@ const COMPUTER_SOCIETY = [
     linkedin: "",
     gmail: "",
     imageStyle: {
-      transform: "scale(1.6) translateZ(0)",
-      transformOrigin: "center 98%",
+      transform: "scale(1.15) translateZ(0)",
+      transformOrigin: "center 20%",
     },
   },
   {
@@ -821,8 +821,8 @@ const COMPUTER_SOCIETY = [
     linkedin: "https://www.linkedin.com/in/binitta-manoj",
     gmail: "binitta20@gmail.com",
     imageStyle: {
-      transform: "scale(1.6) translateZ(0)",
-      transformOrigin: "center 98%",
+      transform: "scale(1.15) translateZ(0)",
+      transformOrigin: "center 20%",
     },
   },
 ];
