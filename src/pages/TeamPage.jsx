@@ -805,12 +805,12 @@ const COMPUTER_SOCIETY = [
     name: "Ruchitha",
     post: "CREATIVE LEAD",
     type: "computer_society",
-    src: "/photos/members26-27/Ruchitha_S.jpg",
+    src: "/photos/members26-27/Ruchitha_CS.jpg",
     linkedin: "",
     gmail: "",
     imageStyle: {
-      transform: "scale(1.15) translateZ(0)",
-      transformOrigin: "center 20%",
+      transform: "scale(1.6) translateZ(0)",
+      transformOrigin: "center 98%",
     },
   },
   {
